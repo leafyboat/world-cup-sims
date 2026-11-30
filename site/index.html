@@ -62,6 +62,7 @@
   and the cheer guide tells you who to root for in every match, so you're more likely to see
   great teams play in front of you.</p>
   <nav>
+    <button data-tab="race">🏆 Title race</button>
     <button data-tab="path">🧭 Team path</button>
     <button data-tab="probs">📊 Probabilities</button>
     <button data-tab="matches">🎟️ My matches</button>
@@ -73,7 +74,8 @@
 </header>
 
 <main>
-  <section id="tab-guide"><p class="muted">Loading…</p></section>
+  <section id="tab-race"><p class="muted">Loading…</p></section>
+  <section id="tab-guide" hidden><p class="muted">Loading…</p></section>
   <section id="tab-matches" hidden><p class="muted">Loading…</p></section>
   <section id="tab-teams" hidden><p class="muted">Loading…</p></section>
   <section id="tab-watch" hidden><p class="muted">Loading…</p></section>
@@ -141,6 +143,10 @@
         with the multiclass Brier score (0–2, lower is better), our model against a random guess.
         It's one tournament with correlated outcomes, and football is high-variance, so read
         it as descriptive, not a verdict.</li>
+      <li><strong>Title race:</strong> every team's chance of winning it all after each
+        result. Each point re-runs the full simulation using only the results known by then
+        (exactly what the 🕰 time machine shows at that match), with the same random seed
+        throughout, so a line only moves when a result changed something.</li>
       <li><strong>Team path:</strong> follow one team and the same simulation scores every
         remaining game by how much its result extends <em>their</em> expected run — group
         survival, but also which bracket slots and opponents each result steers them

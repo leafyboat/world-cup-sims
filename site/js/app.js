@@ -16,6 +16,7 @@ import { displayName, kickoffParts } from "./format.js";
 import { renderCheer, renderMatches, renderTeams, renderSchedule, renderPath,
          renderProbs, renderAccuracy } from "./views.js";
 import { scoreMatches, buildTiers, matchEvents, buildICS } from "./schedule.js";
+import { renderTitleRace } from "./title-chart.js";
 
 const LS = {
   comparisons: "wc26:comparisons",
@@ -36,6 +37,7 @@ const S = {
   allMatches: [], ko: [], koById: new Map(), groupById: new Map(),
   koKnown: {}, koSlots: {}, playedCount: 0, ratings: {}, standings: {},
   matchCalibration: null,                    // per-match W/D/L accuracy (📈 tab)
+  titleOdds: null, titleOddsError: false,    // precomputed title race (🏆 tab)
   probs: null, groupProbs: null, meta: { nSims: 0, seed: 42 },
   simStatus: { state: "running", done: 0, total: 0 },
   analysis: null,
@@ -55,7 +57,7 @@ const S = {
 
 let worker = null;
 const $ = (sel) => document.querySelector(sel);
-const sections = { guide: null, matches: null, teams: null, watch: null, path: null, probs: null, accuracy: null };
+const sections = { race: null, guide: null, matches: null, teams: null, watch: null, path: null, probs: null, accuracy: null };
 
 // --- derived state -----------------------------------------------------------
 
@@ -105,6 +107,7 @@ function nextPair(avoid) {
 // --- rendering -----------------------------------------------------------------
 
 function renderAll() {
+  renderTitleRace(S, sections.race);
   renderCheer(S, sections.guide);
   renderMatches(S, sections.matches);
   renderTeams(S, sections.teams);
@@ -115,7 +118,7 @@ function renderAll() {
 }
 
 function setTab(tab) {
-  if (!sections[tab]) tab = "path";
+  if (!sections[tab]) tab = "race";
   for (const [name, el] of Object.entries(sections)) {
     el.hidden = name !== tab;
     $(`nav [data-tab="${name}"]`)?.classList.toggle("active", name === tab);
@@ -468,6 +471,13 @@ async function boot() {
       .then((r) => r.json())
       .catch(() => ({ group_results: {}, knockout: {} })),
   ]);
+  // The title race is precomputed (scripts/build_title_odds.mjs), so it never
+  // waits on the worker. It loads on its own so a failure only blanks that tab.
+  fetch("data/title_odds.json", { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => { S.titleOdds = d; })
+    .catch(() => { S.titleOddsError = true; })
+    .finally(() => renderTitleRace(S, sections.race));
   S.tournament = tournament;
   S.rawResults = results;
   S.ratings = tournament.ratings;
@@ -489,7 +499,7 @@ async function boot() {
   renderTimeMachine();
   computePrefs();
   renderAll();
-  setTab(location.hash.slice(1) || "path");
+  setTab(location.hash.slice(1) || "race");
 
   worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
   worker.onmessage = onWorkerMessage;
