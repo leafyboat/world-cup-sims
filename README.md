@@ -98,7 +98,7 @@ python3 scripts/build_data.py           # regenerate static data (only if FIFA r
 
 Deployment: GitHub Pages from Actions (repo Settings → Pages → Source "GitHub Actions"),
 custom domain `worldcupcheerguide.com` (apex A records → GitHub Pages IPs, `www` CNAME →
-`nwheise.github.io`, HTTPS enforced).
+`leafyboat.github.io`, HTTPS enforced).
 
 ## Provenance
 

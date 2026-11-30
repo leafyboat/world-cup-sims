@@ -35,10 +35,14 @@ for the JS test suite (see "Key findings"); the JS engine is asserted to reprodu
 ## Deployment / domain
 
 - GitHub Pages via Actions (Settings → Pages → Source "GitHub Actions"), repo
-  `nwheise/world-cup-sims` (public — required for free Pages).
-- Custom domain **worldcupcheerguide.com**: apex A records → 185.199.108–111.153, `www`
-  CNAME → `nwheise.github.io`, HTTPS enforced (set June 11, 2026). The github.io URL
-  redirects. All site URLs are relative, so it works at any root.
+  `leafyboat/world-cup-sims` (public, which free Pages requires; the account was renamed
+  from `nwheise`, and GitHub redirects the old repo URL).
+- Custom domain **worldcupcheerguide.com**, registered at Squarespace: apex A records →
+  185.199.108–111.153 and AAAA → 2606:50c0:8000–8003::153, `www` CNAME →
+  `leafyboat.github.io` (repointed Nov 30, 2026 after the rename). HTTPS enforced. The
+  github.io URL redirects. All site URLs are relative, so it works at any root.
+- The repo was briefly private after the tournament, which silently switched Pages off
+  (the domain showed GitHub's 404). It is public again and redeployed (Nov 30, 2026).
 
 ## Verified tournament facts (do not re-derive; sourced and checked June 11, 2026)
 
